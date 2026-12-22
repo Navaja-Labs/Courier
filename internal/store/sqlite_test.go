@@ -1,13 +1,14 @@
 package store
 
 import (
+	"os"
 	"path/filepath"
 	"testing"
 )
 
 func TestOpenCreatesPortableDatabaseAndSchema(t *testing.T) {
 	path := filepath.Join(t.TempDir(), ".courier", "courier.db")
-	if err := filepathDirMkdir(path); err != nil {
+	if err := os.MkdirAll(filepath.Dir(path), 0o700); err != nil {
 		t.Fatal(err)
 	}
 	db, err := Open(path)
@@ -23,8 +24,4 @@ func TestOpenCreatesPortableDatabaseAndSchema(t *testing.T) {
 	if count != 0 {
 		t.Fatalf("initial queue count = %d, want 0", count)
 	}
-}
-
-func filepathDirMkdir(path string) error {
-	return mkdirAll(filepath.Dir(path))
 }
