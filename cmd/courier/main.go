@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 
+	"github.com/Navaja-Labs/Courier/internal/dashboard"
 	"github.com/Navaja-Labs/Courier/internal/store"
 	"github.com/Navaja-Labs/Courier/internal/usbenv"
 )
@@ -31,6 +32,13 @@ func run(args []string) error {
 	case "help", "--help", "-h":
 		printUsage()
 		return nil
+	case "dashboard":
+		fs := flag.NewFlagSet("dashboard", flag.ContinueOnError)
+		addr := fs.String("addr", "127.0.0.1:8765", "local dashboard address (loopback only)")
+		if err := fs.Parse(args[1:]); err != nil {
+			return err
+		}
+		return dashboard.Serve(*addr)
 	case "init":
 		fs := flag.NewFlagSet("init", flag.ContinueOnError)
 		rootFlag := fs.String("root", "", "USB root directory (defaults to executable directory)")
@@ -88,6 +96,7 @@ func printUsage() {
 	fmt.Println("Usage:")
 	fmt.Println("  courier init [--root PATH]   Initialize portable data directory")
 	fmt.Println("  courier status               Show local database status")
+	fmt.Println("  courier dashboard [--addr 127.0.0.1:8765]  Open local dashboard")
 	fmt.Println("  courier version              Show version")
 	fmt.Println("  courier help                 Show this help")
 }
