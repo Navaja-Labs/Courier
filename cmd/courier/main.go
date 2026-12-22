@@ -34,11 +34,12 @@ func run(args []string) error {
 		return nil
 	case "dashboard":
 		fs := flag.NewFlagSet("dashboard", flag.ContinueOnError)
-		addr := fs.String("addr", "127.0.0.1:8765", "local dashboard address (loopback only)")
+		addr := fs.String("addr", "127.0.0.1:8765", "dashboard listen address")
+		lan := fs.Bool("lan", false, "allow read-only dashboard access from the local network")
 		if err := fs.Parse(args[1:]); err != nil {
 			return err
 		}
-		return dashboard.Serve(*addr)
+		return dashboard.Serve(*addr, *lan)
 	case "init":
 		fs := flag.NewFlagSet("init", flag.ContinueOnError)
 		rootFlag := fs.String("root", "", "USB root directory (defaults to executable directory)")
@@ -96,7 +97,8 @@ func printUsage() {
 	fmt.Println("Usage:")
 	fmt.Println("  courier init [--root PATH]   Initialize portable data directory")
 	fmt.Println("  courier status               Show local database status")
-	fmt.Println("  courier dashboard [--addr 127.0.0.1:8765]  Open local dashboard")
+	fmt.Println("  courier dashboard            Open local dashboard")
+	fmt.Println("  courier dashboard --lan --addr 0.0.0.0:8765  Allow read-only LAN preview")
 	fmt.Println("  courier version              Show version")
 	fmt.Println("  courier help                 Show this help")
 }
