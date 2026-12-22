@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Navaja Courier</title>
+<style>
+:root{color-scheme:dark;--bg:#080d16;--panel:#101a29;--line:#20344d;--cyan:#53d8e8;--muted:#8ba2bb;--text:#e8f2ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#18314a 0,transparent 55%),var(--bg);color:var(--text);font:14px Inter,system-ui,Segoe UI,sans-serif;min-height:100vh}
+header{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:#09111ddd}
+.brand{font-weight:800;letter-spacing:2px;font-size:18px}.brand span{color:var(--cyan)}.status{color:#8fe0b3;font-size:12px;letter-spacing:1px}
+nav{display:flex;gap:7px;padding:18px 28px 12px;flex-wrap:wrap}nav button{background:transparent;border:1px solid transparent;color:var(--muted);padding:11px 16px;border-radius:8px;font-weight:650;cursor:pointer}nav button.active,nav button:hover{color:var(--cyan);border-color:#28536a;background:#102536}
+main{padding:8px 28px 28px;max-width:1500px;margin:auto}.row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:10px 0 16px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2px;text-transform:uppercase}.title{font-size:23px;font-weight:750;margin-top:5px}.device{border:1px solid var(--line);background:var(--panel);padding:10px 14px;border-radius:9px;color:var(--muted)}
+.screen{border:1px solid #29445d;border-radius:13px;overflow:hidden;background:#05090f;box-shadow:0 18px 70px #0008}.screenbar{height:43px;background:#101b2a;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 15px;color:var(--muted);font-size:12px}.dots{display:flex;gap:6px}.dots i{width:7px;height:7px;border-radius:50%;background:#35516b}.viewport{height:min(58vh,590px);min-height:300px;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at center,#14283b 0,#080e17 62%);padding:25px}.placeholder{max-width:470px}.monitor{font-size:48px;color:#3c708c;margin-bottom:14px}.placeholder h2{margin:0 0 8px;font-size:18px}.placeholder p{color:var(--muted);line-height:1.6;margin:0}.pill{display:inline-block;margin-top:17px;border:1px solid #31566a;border-radius:99px;padding:7px 12px;color:#9ddce7;font-size:11px;letter-spacing:1px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}.metric{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}.metric small{display:block;color:var(--muted);margin-bottom:7px}.metric strong{font-size:15px}.foot{color:#627a92;text-align:center;font-size:11px;padding:22px}
+@media(max-width:760px){header{padding:0 15px}nav{padding:12px 15px}main{padding:8px 15px}.metrics{grid-template-columns:repeat(2,1fr)}.row{align-items:flex-start;flex-direction:column}.viewport{min-height:250px}}
+</style></head>
+<body>
+<header><div class="brand">NAVAJA <span>COURIER</span></div><div class="status">● CLIENTE LOCAL · PROTEGIDO</div></header>
+<nav><button class="active">⌂ Inicio</button><button>▣ Escritorio</button><button>⇄ Archivos</button><button>⟳ Sincronización</button><button>▤ Historial</button><button>⚙ Ajustes</button></nav>
+<main>
+ <div class="row"><div><div class="eyebrow">Centro de control</div><div class="title">Escritorio remoto</div></div><div class="device">DISPOSITIVO · <strong id="device">Ninguno seleccionado</strong></div></div>
+ <section class="screen"><div class="screenbar"><span><span class="dots"><i></i><i></i><i></i></span> &nbsp; VISTA DEL DISPOSITIVO</span><span id="streamStatus">SIN TRANSMISIÓN</span></div>
+ <div class="viewport"><div class="placeholder"><div class="monitor">▣</div><h2>Esperando un dispositivo autorizado</h2><p>Cuando un equipo Courier Host se empareje y su usuario acepte compartir la pantalla, la transmisión aparecerá aquí.</p><div class="pill">● COMPARTICIÓN CON CONSENTIMIENTO</div></div></div></section>
+ <div class="metrics"><div class="metric"><small>Conexión</small><strong>Sin conectar</strong></div><div class="metric"><small>Latencia</small><strong>— ms</strong></div><div class="metric"><small>Velocidad</small><strong>— Mbps</strong></div><div class="metric"><small>Transferencias activas</small><strong>0</strong></div></div>
+ <div class="foot">Navaja Courier · Vista previa de interfaz · El acceso remoto aún no está habilitado</div>
+</main></body></html>
