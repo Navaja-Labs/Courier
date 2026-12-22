@@ -23,10 +23,12 @@ The initial infrastructure provides:
 
 ```bash
 go mod tidy
-./scripts/build-release.sh
+bash scripts/build-release.sh
 ```
 
 The binaries are written to `dist/`.
+
+Run the test suite with `go test ./...`.
 
 ## Initialize a USB workspace
 
