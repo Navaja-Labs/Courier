@@ -3,7 +3,6 @@ package store
 import (
 	"database/sql"
 	"fmt"
-	"path/filepath"
 
 	_ "modernc.org/sqlite"
 )
@@ -13,11 +12,9 @@ type DB struct {
 }
 
 func Open(path string) (*DB, error) {
-	if err := filepath.Dir(path); err != nil {
-		return nil, err
-	}
-	dsn := "file:" + filepath.ToSlash(path) + "?_pragma=journal_mode(DELETE)&_pragma=synchronous(FULL)&_pragma=foreign_keys(1)&_pragma=busy_timeout(5000)"
-	raw, err := sql.Open("sqlite", dsn)
+	// Pass a filesystem path to the driver rather than constructing a file URI.
+	// This avoids URI escaping issues with spaces and Windows drive letters.
+	raw, err := sql.Open("sqlite", path)
 	if err != nil {
 		return nil, fmt.Errorf("open SQLite: %w", err)
 	}
@@ -26,6 +23,17 @@ func Open(path string) (*DB, error) {
 	if err := raw.Ping(); err != nil {
 		raw.Close()
 		return nil, fmt.Errorf("connect SQLite: %w", err)
+	}
+	for _, pragma := range []string{
+		"PRAGMA journal_mode=DELETE",
+		"PRAGMA synchronous=FULL",
+		"PRAGMA foreign_keys=ON",
+		"PRAGMA busy_timeout=5000",
+	} {
+		if _, err := raw.Exec(pragma); err != nil {
+			raw.Close()
+			return nil, fmt.Errorf("configure SQLite (%s): %w", pragma, err)
+		}
 	}
 	db := &DB{DB: raw}
 	if err := db.migrate(); err != nil {
