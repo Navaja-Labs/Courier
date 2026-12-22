@@ -1,41 +1,58 @@
-# Courier
+# Navaja Courier
 
-**Navaja Courier — portable, offline-first synchronization for removable drives.**
+**Portable, offline-first synchronization and authorized remote-workspace tooling.**
 
-Courier is a Go-based synchronization bus and local offline portal designed to move work and resources between connected and isolated computers.
+Courier is a Go-based synchronization bus for moving work between connected and isolated computers. Its planned remote desktop feature is opt-in, visible to the person using the remote computer, and requires explicit approval.
 
-## Estado / Status: Etapa 1 — infraestructura
+## Estado / Status
 
-- Detección de la raíz USB relativa al ejecutable / USB root detection relative to the executable.
-- Directorio autocontenido `.courier/` / Self-contained `.courier/` data directory.
-- SQLite puro en Go mediante `modernc.org/sqlite`, sin CGO / Pure-Go SQLite through `modernc.org/sqlite`, no CGO.
-- Esquema inicial para cola, artefactos y snapshots / Initial queue, artifact, and snapshot schema.
-- Compilación cruzada Linux amd64 y Windows amd64 / Linux amd64 and Windows amd64 cross-builds.
+**Etapa 1:** infraestructura portable, SQLite y compilación cruzada.  
+**Etapa 2 (inicio):** primera interfaz web local integrada. Esta interfaz es todavía una maqueta funcional de navegación; la transmisión de pantalla, el emparejamiento y el control remoto aún no están implementados.
+
+- Detección de la raíz USB y directorio autocontenido `.courier/`.
+- SQLite puro en Go mediante `modernc.org/sqlite`, sin CGO.
+- Esquema inicial para cola, artefactos y snapshots.
+- Interfaz oscura estilo centro de control, con panel principal para el escritorio remoto.
+- Servidor de interfaz limitado a `127.0.0.1`; no expone el panel a la red.
 
 ## Requisitos / Requirements
 
-- Go 1.23 o posterior / Go 1.23 or newer.
-- Linux x86_64 como sistema de compilación actual / Linux x86_64 as the current build host.
+- Go 1.23 o posterior.
+- Linux x86_64 como sistema de compilación actual.
 
 ## Compilar / Build
 
 ```bash
 go mod tidy
-bash scripts/build-release.sh
 go test ./...
+bash scripts/build-release.sh
 ```
 
 Los binarios se generan en `dist/`:
 - `dist/navaja-courier` — Linux amd64.
 - `dist/navaja-courier.exe` — Windows amd64.
 
-Binaries are generated in `dist/` with the names listed above.
+## Probar el panel / Run the dashboard
+
+En CachyOS o Linux:
+
+```bash
+./dist/navaja-courier dashboard
+```
+
+Abre `http://127.0.0.1:8765` en el navegador. Detén el servidor con `Ctrl+C`.
+
+En Windows:
+
+```powershell
+.\dist\navaja-courier.exe dashboard
+```
+
+El panel escucha exclusivamente en loopback. No intentes exponerlo a Internet: todavía no incorpora autenticación de pares, cifrado de transporte ni retransmisión remota.
 
 ## Inicializar la USB / Initialize the USB
 
 Copia el binario correspondiente a la raíz de la memoria USB y ejecútalo desde allí.
-
-Copy the matching binary to the USB root and run it from that location.
 
 Linux:
 ```bash
@@ -49,14 +66,15 @@ Windows:
 
 Courier crea sus datos únicamente dentro de `.courier/` bajo la carpeta del ejecutable. También se puede indicar una ruta explícita con `--root PATH`.
 
-Courier writes application data only to `.courier/` beneath the executable directory. An explicit root can be selected with `--root PATH`.
+## Próximas etapas / Next stages
 
-## Comandos / Commands
+1. Emparejamiento explícito entre Courier Client y Courier Host.
+2. Compartición de pantalla iniciada y aprobada localmente en el equipo Host.
+3. Transporte cifrado y autenticado, con conexión remota segura a través de redes distintas.
+4. Transferencia de archivos y sincronización con confirmación del usuario.
+5. Modo USB offline.
 
-- `courier init [--root PATH]`
-- `courier status`
-- `courier version`
-- `courier help`
+El Host no se ocultará, no se instalará de forma silenciosa y no permitirá acceso remoto sin consentimiento visible del usuario del equipo.
 
 ## Licencia / License
 
