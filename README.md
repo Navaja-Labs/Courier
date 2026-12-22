@@ -16,6 +16,8 @@ Courier is a Go-based synchronization bus for moving work between connected and 
 - Modo LAN opcional: permite abrir la vista previa desde otro dispositivo conectado al mismo router, incluso sin Internet.
 - Endpoint de diagnóstico `/api/health`.
 
+**Prueba con segundo dispositivo: PARALIZADA POR FALTA DE DISPOSITIVO DISPONIBLE.** La prueba con PS4 queda pausada hasta que se pueda disponer de un segundo dispositivo en condiciones de prueba. La PS4 actual está en hibernación y completamente desconectada, por lo que no puede participar en pruebas LAN ni USB en este momento. No se realizarán cambios en ella mientras permanezca aislada.
+
 **Importante:** la vista LAN solo comprueba que otro dispositivo puede alcanzar el panel. Todavía NO transmite la pantalla de la otra PC, no empareja dispositivos y no permite control remoto.
 
 ## Requisitos
